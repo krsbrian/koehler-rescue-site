@@ -125,16 +125,13 @@ export function header(path) {
       <summary>Coverage Area</summary>
       <div class="drawer__sub">
         <a href="/coverage-area">Full Coverage Map</a>
-        ${NAV.counties
-          .filter((c) => c.group === "Core")
-          .map((c) => `<a href="${c.href}">${c.label}</a>`)
-          .join("")}
+        ${NAV.counties.map((c) => `<a href="${c.href}">${c.label}</a>`).join("")}
         <a href="/coverage-area/tuscola-county">Tuscola County Communities</a>
       </div>
     </details>
     <a class="drawer__link" href="/pricing">Pricing</a>
     <a class="drawer__link" href="/reviews">Customer Reviews</a>
-    <a class="drawer__link" href="/faqs">FAQs</a>
+    <a class="drawer__link" href="/Faqs">FAQs</a>
     <a class="drawer__link" href="/contact">Contact Us</a>
     <a class="drawer__link" href="/request-roadside-assistance">Request Roadside Assistance</a>
   </div>
@@ -274,27 +271,6 @@ export function faqBlock(items, { title = "Frequently asked questions", intro = 
     </div>
   </div>
 </section>`;
-}
-
-/**
- * Roadsider dispatch embed. Their widget script swaps itself for a responsive
- * iframe pointed at their intake page, so a request becomes a job on the
- * dispatch screen instead of an email. The script tag must stay inside the
- * frame container — the widget inserts the iframe immediately after it.
- */
-export function dispatchForm({
-  heading = "Request roadside assistance",
-  intro = "Your details go straight to our dispatch screen.",
-} = {}) {
-  if (!SITE.dispatch) return requestForm({ heading, intro });
-  return `<div class="form-card" id="request-form">
-  ${heading ? `<h3 style="margin-bottom:.35rem">${heading}</h3>` : ""}
-  ${intro ? `<p style="font-size:.9rem;margin-bottom:1.1rem">${intro}</p>` : ""}
-  <div class="dispatch-frame">
-    <script src="${SITE.dispatch.widgetSrc}" data-key="${SITE.dispatch.widgetKey}" async></script>
-    <p class="dispatch-fallback">Form not loading? <a href="${SITE.dispatch.url}" target="_blank" rel="noopener">Open it in a new tab</a>, or call <a href="${tel}">${SITE.phone}</a> — we answer 24/7.</p>
-  </div>
-</div>`;
 }
 
 export function requestForm({ compact = false, heading = "Request roadside assistance", intro = "", preselected = "" } = {}) {

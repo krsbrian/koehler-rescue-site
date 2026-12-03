@@ -125,10 +125,7 @@ export function header(path) {
       <summary>Coverage Area</summary>
       <div class="drawer__sub">
         <a href="/coverage-area">Full Coverage Map</a>
-        ${NAV.counties
-          .filter((c) => c.group === "Core")
-          .map((c) => `<a href="${c.href}">${c.label}</a>`)
-          .join("")}
+        ${NAV.counties.map((c) => `<a href="${c.href}">${c.label}</a>`).join("")}
         <a href="/coverage-area/tuscola-county">Tuscola County Communities</a>
       </div>
     </details>
